@@ -90,7 +90,7 @@ Affected Index:
 
 **Message Name:** Restart  
 **MsgID:** 9 dec / 0x09 hex  
-**Description:** Restart device (device reboot, no memory reset)
+**Description:** Restart device (device reboot, no memory reset)  
 **Requires Programming Mode:** no
 
 | Telegram byte no# | Description |
@@ -101,7 +101,7 @@ Affected Index:
 
 ### WriteProgrammingMode
 
-**Message Name:** Restart  
+**Message Name:** WriteProgrammingMode  
 **MsgID:** 10 dec / 0x0A hex  
 **Description:** Sets/Unsets Programming-Mode for device with given individual address. Device will respond with a "Acknowledge" message.  
 **Requires Programming Mode:** no
@@ -113,7 +113,29 @@ Affected Index:
 | 4                 | Mode: 0x00 = OFF; 0x01 = ON |
 | 4..13             | unused, 0x00 |
 
+### ReadProgrammingMode
 
+**Message Name:** ReadProgrammingMode  
+**MsgID:** 11 dec / 0x10 hex  
+**Description:** Reads current programming mode of all listening devices. If more than one device is in programming-mode, you will get more then one AnswerProgrammingMode messages.    
+**Requires Programming Mode:** no
+
+| Telegram byte no# | Description |
+| ----------------- | ----------- |
+| 2..13             | unused, 0x00 |
+
+### AnswerProgrammingMode
+
+**Message Name:** AnswerProgrammingMode  
+**MsgID:** 12 dec / 0x11 hex  
+**Description:** Answers a ReadDeviceInfo message with the device's individual address
+**Requires Programming Mode:** no
+
+| Telegram byte no# | Description |
+| ----------------- | ----------- |
+| 2                 | IndividualAddress HI |
+| 3                 | IndividualAddress LO |
+| 4..13             | unused, 0x00 |
 
 ----
 
