@@ -128,7 +128,7 @@ Affected Index:
 
 **Message Name:** AnswerProgrammingMode  
 **MsgID:** 12 dec / 0x11 hex  
-**Description:** Answers a ReadDeviceInfo message with the device's individual address
+**Description:** Answers a ReadDeviceInfo message with the device's individual address.  
 **Requires Programming Mode:** no
 
 | Telegram byte no# | Description |
