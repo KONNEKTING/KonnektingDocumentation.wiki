@@ -22,7 +22,7 @@ The programming protocol uses group telegrams with the mostly unused group addre
 | ----------------- | ----------- |
 | 2..13             | Depends in Header:Message-Type-ID |
 
-## Message Types
+## Message Types for Protocol-Version 0x00
 
 There are several message types for all kind of purposes. As we have one byte for the Message-Type-ID, we have up to 256 possible messages. That should be enough for our purposes.
 
