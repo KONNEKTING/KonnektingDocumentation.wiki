@@ -4,7 +4,7 @@ The programming protocol uses group telegrams with the mostly unused group addre
 
 ## Telegram overview
 
-<table>
+<table style="text-align:center">
     <tr>
         <th>Byte no#: </th>
         <td>0</td>
@@ -65,7 +65,7 @@ There are several message types for all kind of purposes. As we have one byte fo
          0xFE: not implemented<br>
          0xFF: general error<br>
        </td>
-    <tr><td>3</td><td>
+    <tr><td>4</td><td>
          <b>Affected index (only NACK):</b><br>
          0x00..0xFE: errornous index<br>
          0xFF: no relevant index<br>
@@ -93,11 +93,11 @@ There are several message types for all kind of purposes. As we have one byte fo
     <tr><th>Byte no#</th><th>Description</th></tr>
     <tr><td>2</td><td>IndividualAddress HI</td>
     <tr><td>3</td><td>IndividualAddress LO</td>
-    <tr><td>3</td><td rowspan="11">0x00, unused</td>
-    <tr><td>4</td>
+    <tr><td>4</td><td rowspan="11">0x00, unused</td>
     <tr><td>5</td>
     <tr><td>6</td>
     <tr><td>7</td>
+    <tr><td>8</td>
     <tr><td>8</td>
     <tr><td>9</td>
     <tr><td>10</td>
@@ -115,16 +115,23 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Description:** Answers a ReadDeviceInfo message  
 **Requires Programming Mode:** no
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 | Manufacturer-ID HI |
-| 3                 | Manufacturer-ID LO |
-| 4                 | Device-ID |
-| 5                 | Revision-UD |
-| 6                 | Device Flags |
-| 7                 | IndividualAddress HI |
-| 8                 | IndividualAddress LO |
-| 9..13             | unused, 0x00 |
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td>Manufacturer-ID HI</td>
+    <tr><td>3</td><td>Manufacturer-ID LO</td>
+    <tr><td>4</td><td>Device-ID</td>
+    <tr><td>5</td><td>Revision-ID</td>
+    <tr><td>6</td><td>Device Flags<br><b>!TO BE DEFINED!</b></td>
+    <tr><td>7</td><td>IndividualAddress HI</td>
+    <tr><td>8</td><td>IndividualAddress LO</td>
+    <tr><td>9</td><td rowspan="5">0x00, unused</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
+
 
 ### Restart
 
@@ -133,11 +140,22 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Description:** Restart device (device reboot, no memory reset)  
 **Requires Programming Mode:** no
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 | IndividualAddress HI |
-| 3                 | IndividualAddress LO |
-| 4..13             | unused, 0x00 |
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td>IndividualAddress HI</td>
+    <tr><td>3</td><td>IndividualAddress LO</td>
+    <tr><td>4</td><td rowspan="10">0x00, unused</td>
+    <tr><td>5</td>
+    <tr><td>6</td>
+    <tr><td>7</td>
+    <tr><td>8</td>
+    <tr><td>9</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
 
 ### WriteProgrammingMode
 
@@ -146,12 +164,25 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Description:** Sets/Unsets Programming-Mode for device with given individual address. Device will respond with a "Acknowledge" message.  
 **Requires Programming Mode:** no
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 | IndividualAddress HI |
-| 3                 | IndividualAddress LO |
-| 4                 | Mode: 0x00 = OFF; 0x01 = ON |
-| 4..13             | unused, 0x00 |
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td>IndividualAddress HI</td>
+    <tr><td>3</td><td>IndividualAddress LO</td>
+    <tr><td>4</td><td><b>Mode:</b><br>
+							0x00 = OFF<br>
+							0x01 = ON</td>
+    <tr><td>5</td><td rowspan="9">0x00, unused</td>
+    <tr><td>6</td>
+    <tr><td>7</td>
+    <tr><td>8</td>
+    <tr><td>9</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
+
 
 ### ReadProgrammingMode
 
@@ -160,9 +191,22 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Description:** Reads current programming mode of all listening devices. If more than one device is in programming-mode, you will get more then one AnswerProgrammingMode messages.    
 **Requires Programming Mode:** no
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2..13             | unused, 0x00 |
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td rowspan="12">0x00, unused</td>
+    <tr><td>3</td>
+    <tr><td>4</td>
+    <tr><td>5</td>
+    <tr><td>6</td>
+    <tr><td>7</td>
+    <tr><td>8</td>
+    <tr><td>9</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
 
 ### AnswerProgrammingMode
 
@@ -171,30 +215,25 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Description:** Answers a ReadDeviceInfo message with the device's individual address.  
 **Requires Programming Mode:** no
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 | IndividualAddress HI |
-| 3                 | IndividualAddress LO |
-| 4..13             | unused, 0x00 |
+
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td>IndividualAddress HI</td>
+    <tr><td>3</td><td>IndividualAddress LO</td>
+    <tr><td>4</td><td rowspan="10">0x00, unused</td>
+    <tr><td>5</td>
+    <tr><td>6</td>
+    <tr><td>7</td>
+    <tr><td>8</td>
+    <tr><td>9</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
 
 ----
-
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 |  |
-| 3                 |  |
-| 4                 |  |
-| 5                 |  |
-| 6                 |  |
-| 7                 |  |
-| 8                 |  |
-| 9                 |  |
-| 10                |  |
-| 11                |  |
-| 12                |  |
-| 13                |  |
-
-
 
 
 !!! It's required that no other device is using this address. Otherwise it may conflict with KONNEKTING Devices!
