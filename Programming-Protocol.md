@@ -40,6 +40,13 @@ The programming protocol uses group telegrams with the mostly unused group addre
     </tr>
 </table>
 
+**Glossary**	
+
+* **HI**	high byte, left most byte												
+* **LO**	low byte, rigt most byte												
+* **GA**	group address, 1/2/3												
+* **individual address**	aka. physical address, 1.2.3												
+
 ## Message Types for Protocol-Version 0x00
 
 There are several message types for all kind of purposes. As we have one byte for the Message-Type-ID, we have up to 256 possible messages. That should be enough for our purposes.
@@ -49,7 +56,7 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Message Name:** Acknowledge  
 **MsgID:** 0 dec / 0x00 hex  
 **Description:** Acknowledge a previous received WRITE message  
-**Requires Programming Mode:** no (in principle not required, but ACK happens on WRITE commands in prog mode and without prog mode)
+**Requires Programming Mode:** no 
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
