@@ -1,42 +1,42 @@
 # Protocol Definition
 
-The programming protocol uses group telegrams with the mostly unused group address 15/7/255. Those telegrams use DPT 60000, which is ureserved for manufacturer specific extensions. The used Property Data Type is PDT_GENERIC_14, wich is 14 bytes of raw data.
+The programming protocol uses group telegrams with the mostly unused group address 15/7/255. Those telegrams use DPT 60000, which is ureserved for manufacturer specific extensions. The used Property Data Type is PDT_GENERIC_14, which is 14 bytes of raw data. 
 
 ## Telegram overview
 
-<table style="text-align:center">
+<table>
     <tr>
-        <th>Byte no#: </th>
-        <td>0</td>
-        <td>1</td>
-        <td>2</td>
-        <td>3</td>
-        <td>4</td>
-        <td>5</td>
-        <td>6</td>
-        <td>7</td>
-        <td>8</td>
-        <td>9</td>
-        <td>10</td>
-        <td>11</td>
-        <td>12</td>
-        <td>13</td>
+        <th>Byte no#:</th>
+        <td align="center">0</td>
+        <td align="center">1</td>
+        <td align="center">2</td>
+        <td align="center">3</td>
+        <td align="center">4</td>
+        <td align="center">5</td>
+        <td align="center">6</td>
+        <td align="center">7</td>
+        <td align="center">8</td>
+        <td align="center">9</td>
+        <td align="center">10</td>
+        <td align="center">11</td>
+        <td align="center">12</td>
+        <td align="center">13</td>
     </tr>
     <tr>
         <th>Used for:</th>
-        <td colspan="2">Header, 2 bytes</td>
-        <td colspan="12">Body, 12 Bytes</td>
+        <td align="center" colspan="2">Header, 2 bytes</td>
+        <td align="center" colspan="12">Body, 12 Bytes</td>
     </tr>
     <tr>
         <th>Description:</th>
         <td>Protocolversion</td>
-        <td>Message-Type-ID</td>
-        <td colspan="12" rowspan="2">depends on Message-Type-ID</td>
+        <td align="center" >Message-Type-ID</td>
+        <td align="center" colspan="12" rowspan="2">depends on Message-Type-ID</td>
     </tr>
     <tr>
         <th>Range:</th>
-        <td>0..255</td>
-        <td>0..255</td>        
+        <td align="center">0x00..0xFF</td>
+        <td align="center">0x00..0xFF</td>        
     </tr>
 </table>
 
@@ -64,29 +64,28 @@ There are several message types for all kind of purposes. As we have one byte fo
          <b>Acknowledge type:</b><br>
          0x00: ACK<br>
          0xFF: NACK
-       </td>
+       </td></tr>
     <tr><td>3</td><td>
          <b>Error-Code (only NACK):</b><br>
          0x00: no error / no error code available<br>
          0x01: invalid index<br>
          0xFE: not implemented<br>
          0xFF: general error<br>
-       </td>
+       </td></tr>
     <tr><td>4</td><td>
          <b>Affected index (only NACK):</b><br>
          0x00..0xFE: errornous index<br>
          0xFF: no relevant index<br>
-       </td>
-    <tr><td>5</td><td rowspan="9">0x00, unused</td>
-    <tr><td>6</td>
-    <tr><td>7</td>
-    <tr><td>8</td>
-    <tr><td>9</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+       </td></tr>
+    <tr><td>5</td><td align="center" rowspan="9">0x00, unused</td></tr>
+    <tr><td>6</td></tr>
+    <tr><td>7</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>9</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 ### ReadDeviceInfo
@@ -98,20 +97,19 @@ There are several message types for all kind of purposes. As we have one byte fo
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
-    <tr><td>2</td><td>IndividualAddress HI</td>
-    <tr><td>3</td><td>IndividualAddress LO</td>
-    <tr><td>4</td><td rowspan="11">0x00, unused</td>
-    <tr><td>5</td>
-    <tr><td>6</td>
-    <tr><td>7</td>
-    <tr><td>8</td>
-    <tr><td>8</td>
-    <tr><td>9</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+    <tr><td>2</td><td>IndividualAddress HI</td></tr>
+    <tr><td>3</td><td>IndividualAddress LO</td></tr>
+    <tr><td>4</td><td align="center" rowspan="11">0x00, unused</td></tr>
+    <tr><td>5</td></tr>
+    <tr><td>6</td></tr>
+    <tr><td>7</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>9</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 
@@ -124,19 +122,18 @@ There are several message types for all kind of purposes. As we have one byte fo
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
-    <tr><td>2</td><td>Manufacturer-ID HI</td>
-    <tr><td>3</td><td>Manufacturer-ID LO</td>
-    <tr><td>4</td><td>Device-ID</td>
-    <tr><td>5</td><td>Revision-ID</td>
-    <tr><td>6</td><td>Device Flags<br><b>!TO BE DEFINED!</b></td>
-    <tr><td>7</td><td>IndividualAddress HI</td>
-    <tr><td>8</td><td>IndividualAddress LO</td>
-    <tr><td>9</td><td rowspan="5">0x00, unused</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+    <tr><td>2</td><td>Manufacturer-ID HI</td></tr>
+    <tr><td>3</td><td>Manufacturer-ID LO</td></tr>
+    <tr><td>4</td><td>Device-ID</td></tr>
+    <tr><td>5</td><td>Revision-ID</td></tr>
+    <tr><td>6</td><td>Device Flags<br><b>!TO BE DEFINED!</b></td></tr>
+    <tr><td>7</td><td>IndividualAddress HI</td></tr>
+    <tr><td>8</td><td>IndividualAddress LO</td></tr>
+    <tr><td>9</td><td align="center" rowspan="5">0x00, unused</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 
@@ -149,19 +146,18 @@ There are several message types for all kind of purposes. As we have one byte fo
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
-    <tr><td>2</td><td>IndividualAddress HI</td>
-    <tr><td>3</td><td>IndividualAddress LO</td>
-    <tr><td>4</td><td rowspan="10">0x00, unused</td>
-    <tr><td>5</td>
-    <tr><td>6</td>
-    <tr><td>7</td>
-    <tr><td>8</td>
-    <tr><td>9</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+    <tr><td>2</td><td>IndividualAddress HI</td></tr>
+    <tr><td>3</td><td>IndividualAddress LO</td></tr>
+    <tr><td>4</td><td align="center" rowspan="10">0x00, unused</td></tr>
+    <tr><td>5</td></tr>
+    <tr><td>6</td></tr>
+    <tr><td>7</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>9</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 ### WriteProgrammingMode
@@ -173,21 +169,20 @@ There are several message types for all kind of purposes. As we have one byte fo
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
-    <tr><td>2</td><td>IndividualAddress HI</td>
-    <tr><td>3</td><td>IndividualAddress LO</td>
+    <tr><td>2</td><td>IndividualAddress HI</td></tr>
+    <tr><td>3</td><td>IndividualAddress LO</td></tr>
     <tr><td>4</td><td><b>Mode:</b><br>
 							0x00 = OFF<br>
-							0x01 = ON</td>
-    <tr><td>5</td><td rowspan="9">0x00, unused</td>
-    <tr><td>6</td>
-    <tr><td>7</td>
-    <tr><td>8</td>
-    <tr><td>9</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+							0x01 = ON</td></tr>
+    <tr><td>5</td><td align="center" rowspan="9">0x00, unused</td></tr>
+    <tr><td>6</td></tr>
+    <tr><td>7</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>9</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 
@@ -200,19 +195,18 @@ There are several message types for all kind of purposes. As we have one byte fo
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
-    <tr><td>2</td><td rowspan="12">0x00, unused</td>
-    <tr><td>3</td>
-    <tr><td>4</td>
-    <tr><td>5</td>
-    <tr><td>6</td>
-    <tr><td>7</td>
-    <tr><td>8</td>
-    <tr><td>9</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+    <tr><td>2</td><td align="center" rowspan="12">0x00, unused</td></tr>
+    <tr><td>3</td></tr>
+    <tr><td>4</td></tr>
+    <tr><td>5</td></tr>
+    <tr><td>6</td></tr>
+    <tr><td>7</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>9</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 ### AnswerProgrammingMode
@@ -225,19 +219,18 @@ There are several message types for all kind of purposes. As we have one byte fo
 
 <table>
     <tr><th>Byte no#</th><th>Description</th></tr>
-    <tr><td>2</td><td>IndividualAddress HI</td>
-    <tr><td>3</td><td>IndividualAddress LO</td>
-    <tr><td>4</td><td rowspan="10">0x00, unused</td>
-    <tr><td>5</td>
-    <tr><td>6</td>
-    <tr><td>7</td>
-    <tr><td>8</td>
-    <tr><td>9</td>
-    <tr><td>10</td>
-    <tr><td>11</td>
-    <tr><td>12</td>
-    <tr><td>13</td>
-    </tr>
+    <tr><td>2</td><td>IndividualAddress HI</td></tr>
+    <tr><td>3</td><td>IndividualAddress LO</td></tr>
+    <tr><td>4</td><td align="center" rowspan="10">0x00, unused</td></tr>
+    <tr><td>5</td></tr>
+    <tr><td>6</td></tr>
+    <tr><td>7</td></tr>
+    <tr><td>8</td></tr>
+    <tr><td>9</td></tr>
+    <tr><td>10</td></tr>
+    <tr><td>11</td></tr>
+    <tr><td>12</td></tr>
+    <tr><td>13</td></tr>
 </table>
 
 ----
