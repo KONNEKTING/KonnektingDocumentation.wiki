@@ -4,23 +4,41 @@ The programming protocol uses group telegrams with the mostly unused group addre
 
 ## Telegram overview
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 0..1              | Header, 2 bytes |
-| 2..13             | Body, 12 bytes |
-
-## Header
-
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 0                 | Protocolversion |
-| 1                 | Message-Type-ID |
-
-## Body
-
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2..13             | Depends in Header:Message-Type-ID |
+<table>
+    <tr>
+        <th>Byte no#: </th>
+        <td>0</td>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+        <td>7</td>
+        <td>8</td>
+        <td>9</td>
+        <td>10</td>
+        <td>11</td>
+        <td>12</td>
+        <td>13</td>
+    </tr>
+    <tr>
+        <th>Used for:</th>
+        <td colspan="2">Header, 2 bytes</td>
+        <td colspan="12">Body, 12 Bytes</td>
+    </tr>
+    <tr>
+        <th>Description:</th>
+        <td>Protocolversion</td>
+        <td>Message-Type-ID</td>
+        <td colspan="12" rowspan="2">depends on Message-Type-ID</td>
+    </tr>
+    <tr>
+        <th>Range:</th>
+        <td>0..255</td>
+        <td>0..255</td>        
+    </tr>
+</table>
 
 ## Message Types for Protocol-Version 0x00
 
@@ -33,27 +51,36 @@ There are several message types for all kind of purposes. As we have one byte fo
 **Description:** Acknowledge a previous received WRITE message  
 **Requires Programming Mode:** no (in principle not required, but ACK happens on WRITE commands in prog mode and without prog mode)
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 | 0x00 == ACK; 0xFF=NACK |
-| 3                 | **Error Code** (only NACK) |
-| 4                 | **Affected Index** (only NACK and if index is known) |
-| 5..13             | unused, 0x00 |
-
-Error Code:
-
-| Value | Description |
-| ----- | ----------- |
-| 0x00  | parameter length mismatch |
-| 0x01  | parameter id mismatch |
-| 0x02  | comobject id mismatch |
-
-Affected Index:
-
-| Value | Description |
-| ----- | ----------- |
-| 0x00..0xFE  | affected index |
-| 0xff  | no relevant index information available |
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td>
+         <b>Acknowledge type:</b><br>
+         0x00: ACK<br>
+         0xFF: NACK
+       </td>
+    <tr><td>3</td><td>
+         <b>Error-Code (only NACK):</b><br>
+         0x00: no error / no error code available<br>
+         0x01: invalid index<br>
+         0xFE: not implemented<br>
+         0xFF: general error<br>
+       </td>
+    <tr><td>3</td><td>
+         <b>Affected index (only NACK):</b><br>
+         0x00..0xFE: errornous index<br>
+         0xFF: no relevant index<br>
+       </td>
+    <tr><td>5</td><td rowspan="9">0x00, unused</td>
+    <tr><td>6</td>
+    <tr><td>7</td>
+    <tr><td>8</td>
+    <tr><td>9</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
 
 ### ReadDeviceInfo
 
@@ -62,11 +89,24 @@ Affected Index:
 **Description:** Initiates reading general device information    
 **Requires Programming Mode:** no
 
-| Telegram byte no# | Description |
-| ----------------- | ----------- |
-| 2                 | IndividualAddress HI |
-| 3                 | IndividualAddress LO |
-| 4..13             | unused, 0x00 |
+<table>
+    <tr><th>Byte no#</th><th>Description</th></tr>
+    <tr><td>2</td><td>IndividualAddress HI</td>
+    <tr><td>3</td><td>IndividualAddress LO</td>
+    <tr><td>3</td><td rowspan="11">0x00, unused</td>
+    <tr><td>4</td>
+    <tr><td>5</td>
+    <tr><td>6</td>
+    <tr><td>7</td>
+    <tr><td>8</td>
+    <tr><td>9</td>
+    <tr><td>10</td>
+    <tr><td>11</td>
+    <tr><td>12</td>
+    <tr><td>13</td>
+    </tr>
+</table>
+
 
 ### AnswerDeviceInfo
 
