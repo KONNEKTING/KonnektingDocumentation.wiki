@@ -18,9 +18,10 @@ There are several use cases when talking to a KONNEKTING Device:
 
 # Program all
 
-
+![https://github.com/KONNEKTING/KonnektingDocumentation/blob/master/flow_write_all.png?raw=true](https://github.com/KONNEKTING/KonnektingDocumentation/blob/master/flow_write_all.png?raw=true)
 
 # Program partially
+
 
 # Reset
 
