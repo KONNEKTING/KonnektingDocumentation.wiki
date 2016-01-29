@@ -10,28 +10,19 @@ The programming protocol uses group telegrams with the mostly unused group addre
         <td align="center">0</td>
         <td align="center">1</td>
         <td align="center">2</td>
-        <td align="center">3</td>
-        <td align="center">4</td>
-        <td align="center">5</td>
-        <td align="center">6</td>
-        <td align="center">7</td>
-        <td align="center">8</td>
-        <td align="center">9</td>
-        <td align="center">10</td>
-        <td align="center">11</td>
-        <td align="center">12</td>
+        <td align="center">...</td>
         <td align="center">13</td>
     </tr>
     <tr>
         <th>Used for:</th>
         <td align="center" colspan="2">Header, 2 bytes</td>
-        <td align="center" colspan="12">Body, 12 Bytes</td>
+        <td align="center" colspan="3">Body, 12 Bytes</td>
     </tr>
     <tr>
         <th>Description:</th>
         <td>Protocolversion</td>
         <td align="center" >Message-Type-ID</td>
-        <td align="center" colspan="12" rowspan="2">depends on Message-Type-ID</td>
+        <td align="center" colspan="3" rowspan="2">depends on Message-Type-ID</td>
     </tr>
     <tr>
         <th>Range:</th>
