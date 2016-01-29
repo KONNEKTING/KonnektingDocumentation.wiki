@@ -14,32 +14,11 @@ There are several use cases when talking to a KONNEKTING Device:
 
 # Program individual address
 
+![https://github.com/KONNEKTING/KonnektingDocumentation/blob/master/flow_write_individual_address.png?raw=true](https://github.com/KONNEKTING/KonnektingDocumentation/blob/master/flow_write_individual_address.png?raw=true)
+
 # Program all
 
-see "Program individual address" 
- 
 
-<table>
-  <tr>
-    <th>What</th>
-    <th>Tool</th>
-    <th>Direction/Message</th>
-    <th>Device</th>
-  </tr>
-  <tr>
-    <td>Write Individual address, application is asking for button-press in device</td>
-    <td>ReadDeviceInfo<br>
-        Expects: AnswerDeviceInfo</td>
-    <td align="center">ReadDeviceInfo &gt;&gt;&gt;</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Write Individual address, application is asking for button-press in device</td>
-    <td></td>
-    <td align="center">ReadDeviceInfo &gt;&gt;&gt;</td>
-    <td></td>
-  </tr>
-</table>  
 
 # Program partially
 
